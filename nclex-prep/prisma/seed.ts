@@ -1,16 +1,18 @@
-import { PrismaClient, Category } from '@prisma/client';
+import { PrismaClient, Category, Prisma } from '@prisma/client';
+import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
 async function main() {
+  const hashed = await bcrypt.hash('password', 10);
   // Create demo user
   const user = await prisma.user.upsert({
     where: { email: 'demo@nclexprep.test' },
-    update: {},
+    update: { hashedPassword: hashed },
     create: {
       email: 'demo@nclexprep.test',
       name: 'Demo Nurse',
-      hashedPassword: null,
+      hashedPassword: hashed,
       progress: { create: {} },
     },
   });
@@ -96,7 +98,7 @@ async function main() {
   const totals = await prisma.question.count();
   await prisma.progress.update({
     where: { userId: user.id },
-    data: { totalQuestions: totals, answeredQuestions: 1, correctAnswers: 1, weakCategories: { peds: 0, pharm: 0, medSurg: 0 } as any },
+    data: { totalQuestions: totals, answeredQuestions: 1, correctAnswers: 1, weakCategories: { peds: 0, pharm: 0, medSurg: 0 } as Prisma.JsonValue },
   });
 }
 
