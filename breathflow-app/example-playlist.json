@@ -1,0 +1,46 @@
+{
+  "name": "BreathFlow Playlist",
+  "createdAt": "2025-12-13T14:30:00.000Z",
+  "sections": [
+    {
+      "name": "Warm-up",
+      "tracks": [
+        {
+          "title": "Gentle Morning Breathing",
+          "videoId": "dQw4w9WgXcQ",
+          "transitionDuration": 2
+        },
+        {
+          "title": "Pranayama Introduction",
+          "videoId": "dQw4w9WgXcQ",
+          "transitionDuration": 3
+        }
+      ]
+    },
+    {
+      "name": "Deep Flow",
+      "tracks": [
+        {
+          "title": "Box Breathing - 20 Minutes",
+          "videoId": "dQw4w9WgXcQ",
+          "transitionDuration": 5
+        },
+        {
+          "title": "Wim Hof Method",
+          "videoId": "dQw4w9WgXcQ",
+          "transitionDuration": 3
+        }
+      ]
+    },
+    {
+      "name": "Recovery",
+      "tracks": [
+        {
+          "title": "Meditation Music - Relaxation",
+          "videoId": "dQw4w9WgXcQ",
+          "transitionDuration": 0
+        }
+      ]
+    }
+  ]
+}
